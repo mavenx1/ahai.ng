@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahia – Eastern Nigeria's Premium Marketplace</title>
+  <meta name="description" content="Buy and sell anything in Eastern Nigeria. Vehicles, property, phones, electronics and more on Ahia.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a5c2e'/><text y='.9em' font-size='70' x='15'>A</text></svg>">
+</head>
+<body data-page="index">
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-top">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <span class="logo-text">Ahia</span>
+    </a>
+
+    <form class="header-search search-form" role="search">
+      <select aria-label="Location">
+        <option value="">All States</option>
+        <option>Abia</option>
+        <option>Anambra</option>
+        <option>Ebonyi</option>
+        <option>Enugu</option>
+        <option>Imo</option>
+      </select>
+      <div class="search-divider"></div>
+      <input type="text" placeholder="Search for anything…" aria-label="Search">
+      <button type="submit" class="search-btn" aria-label="Search">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </button>
+    </form>
+
+    <div class="header-actions" id="header-auth-actions">
+      
+    </div>
+  </div>
+
+  
+  <nav class="header-cats" aria-label="Categories">
+    <div class="header-cats-inner" id="cat-nav">
+      
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero search">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge animate-fade-up">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Eastern Nigeria's #1 Marketplace
+    </div>
+    <h1 class="animate-fade-up delay-1">What are you<br><span>looking for?</span></h1>
+    <p class="hero-sub animate-fade-up delay-2">Buy &amp; sell cars, property, phones, fashion and more across Abia, Anambra, Ebonyi, Enugu &amp; Imo.</p>
+
+    <form class="hero-search-box search-form animate-fade-up delay-3" role="search">
+      <select aria-label="Category">
+        <option value="">All Categories</option>
+        <option value="vehicles">🚗 Vehicles</option>
+        <option value="property">🏠 Property</option>
+        <option value="phones">📱 Phones &amp; Tablets</option>
+        <option value="electronics">💻 Electronics</option>
+        <option value="fashion">👗 Fashion</option>
+        <option value="furniture">🛋️ Home &amp; Furniture</option>
+        <option value="jobs">💼 Jobs</option>
+        <option value="services">🔧 Services</option>
+        <option value="beauty">💄 Beauty</option>
+        <option value="agriculture">🌾 Agriculture</option>
+        <option value="others">📦 Others</option>
+      </select>
+      <input type="text" placeholder="Try "Toyota Camry", "iPhone 14", "3 bedroom flat"…">
+      <button type="submit" class="hero-search-btn">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CATEGORIES SECTION
+══════════════════════════════════════════ -->
+<main>
+<section class="section">
+  <div class="section-header reveal">
+    <div>
+      <h2 class="section-title">Browse <span>Categories</span></h2>
+      <p class="section-subtitle">Find exactly what you need</p>
+    </div>
+  </div>
+  <div class="cats-grid stagger-children" id="categories-grid">
+  
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     PROMO BANNER
+══════════════════════════════════════════ -->
+<section class="section" style="padding-top:40px;padding-bottom:40px;">
+  <div class="promo-banner reveal">
+    <div class="promo-text">
+      <h3>Ready to sell? Post your first ad free!</h3>
+      <p>Reach thousands of buyers across Eastern Nigeria today. Quick, easy, free.</p>
+    </div>
+    <a href="post-ad.html" class="btn-orange">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Post Free Ad
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     LATEST LISTINGS
+══════════════════════════════════════════ -->
+<section class="section" id="listings-section">
+  <div class="section-header reveal">
+    <div>
+      <h2 class="section-title">Latest <span>Listings</span></h2>
+      <p class="section-subtitle">Fresh ads posted today</p>
+    </div>
+    <a href="#" class="see-all" onclick="renderListings();return false;">
+      See all
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="listings-grid" id="listings-grid">
+    
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     TRENDING
+══════════════════════════════════════════ -->
+<section class="section section-bg" style="background:var(--gray-50);padding:60px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 24px;">
+    <div class="section-header reveal">
+      <div>
+        <h2 class="section-title">🔥 Trending <span>Now</span></h2>
+        <p class="section-subtitle">Most viewed ads this week</p>
+      </div>
+    </div>
+    <div class="trending-scroll reveal" id="trending-scroll">
+      
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS
+══════════════════════════════════════════ -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-icon">👥</div>
+      <div class="stat-number"><span data-countup data-target="48200" data-suffix="+">0</span></div>
+      <div class="stat-label">Registered Users</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-icon">🏷️</div>
+      <div class="stat-number"><span data-countup data-target="124500" data-suffix="+">0</span></div>
+      <div class="stat-label">Active Listings</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-icon">✅</div>
+      <div class="stat-number"><span data-countup data-target="92000" data-suffix="+">0</span></div>
+      <div class="stat-label">Successful Sales</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-icon">📍</div>
+      <div class="stat-number"><span data-countup data-target="5" data-suffix="">0</span></div>
+      <div class="stat-label">States Covered</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     WHY AHIA
+══════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div>
+      <h2 class="section-title">Why <span>Ahia?</span></h2>
+      <p class="section-subtitle">Built for Eastern Nigeria</p>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;" class="stagger-children">
+    <div style="background:white;border:1.5px solid var(--gray-100);border-radius:var(--radius-lg);padding:28px 24px;transition:var(--transition);" onmouseover="this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='var(--green-light)'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--gray-100)'">
+      <div style="width:48px;height:48px;background:var(--green-pale);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;">🔒</div>
+      <h3 style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:8px;">Verified Sellers</h3>
+      <p style="font-size:14px;color:var(--gray-500);line-height:1.6;">Every seller is verified with a Nigerian phone number for your safety.</p>
+    </div>
+    <div style="background:white;border:1.5px solid var(--gray-100);border-radius:var(--radius-lg);padding:28px 24px;transition:var(--transition);" onmouseover="this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='var(--green-light)'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--gray-100)'">
+      <div style="width:48px;height:48px;background:var(--green-pale);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;">⚡</div>
+      <h3 style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:8px;">Post in 60 Seconds</h3>
+      <p style="font-size:14px;color:var(--gray-500);line-height:1.6;">List anything for free in under a minute. No complicated forms.</p>
+    </div>
+    <div style="background:white;border:1.5px solid var(--gray-100);border-radius:var(--radius-lg);padding:28px 24px;transition:var(--transition);" onmouseover="this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='var(--green-light)'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--gray-100)'">
+      <div style="width:48px;height:48px;background:var(--green-pale);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;">📍</div>
+      <h3 style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:8px;">Local Focus</h3>
+      <p style="font-size:14px;color:var(--gray-500);line-height:1.6;">Built specifically for Igbo-speaking Eastern Nigeria. No distractions.</p>
+    </div>
+    <div style="background:white;border:1.5px solid var(--gray-100);border-radius:var(--radius-lg);padding:28px 24px;transition:var(--transition);" onmouseover="this.style.boxShadow='var(--shadow-lg)';this.style.borderColor='var(--green-light)'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--gray-100)'">
+      <div style="width:48px;height:48px;background:var(--orange-pale);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;">💰</div>
+      <h3 style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:8px;">100% Free</h3>
+      <p style="font-size:14px;color:var(--gray-500);line-height:1.6;">Post as many ads as you want. Completely free, no hidden charges.</p>
+    </div>
+  </div>
+</section>
+
+</main><!-- /main -->
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-mark">A</div>
+        <span class="footer-logo-text">Ahia</span>
+      </div>
+      <p class="footer-desc">Eastern Nigeria's premium online marketplace. Buy and sell with confidence across Abia, Anambra, Ebonyi, Enugu and Imo states.</p>
+      <div class="footer-region">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Available only in Eastern Nigeria
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <ul>
+        <li><a href="#">Browse All Ads</a></li>
+        <li><a href="post-ad.html">Post an Ad</a></li>
+        <li><a href="#">My Listings</a></li>
+        <li><a href="#">Saved Ads</a></li>
+        <li><a href="#">Search</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Vehicles</a></li>
+        <li><a href="#">Property</a></li>
+        <li><a href="#">Phones &amp; Tablets</a></li>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Fashion</a></li>
+        <li><a href="#">Jobs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Ahia</a></li>
+        <li><a href="#">Safety Tips</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Help Centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ahia Marketplace. All rights reserved.</span>
+    <span style="color:var(--gray-600);">Made with ❤️ for Eastern Nigeria</span>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+  <div class="mobile-nav-inner">
+    <div class="mobile-nav-item active" data-page="home">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="mobile-nav-item" data-page="saved">
+      <span class="nav-icon">❤️</span>
+      <span>Saved</span>
+    </div>
+    <div class="mobile-nav-item sell-btn" data-page="sell">
+      <div class="mobile-nav-sell">+</div>
+      <span style="color:var(--orange);font-weight:700;">Sell</span>
+    </div>
+    <div class="mobile-nav-item" data-page="messages">
+      <span class="nav-icon">💬</span>
+      <span>Messages</span>
+    </div>
+    <div class="mobile-nav-item" data-page="profile">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </div>
+  </div>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

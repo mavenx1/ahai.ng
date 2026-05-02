@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post an Ad – Ahia</title>
+  <meta name="description" content="Post your ad on Ahia and reach thousands of buyers across Eastern Nigeria for free.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a5c2e'/><text y='.9em' font-size='70' x='15'>A</text></svg>">
+  <style>
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-400);
+    }
+    .step.active { color: var(--green-deep); }
+    .step.done { color: var(--green-light); }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      color: var(--gray-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step.active .step-num { background: var(--green-deep); color: white; }
+    .step.done .step-num { background: var(--green-light); color: white; }
+    .step-line { flex: 1; height: 2px; background: var(--gray-100); margin: 0 8px; min-width: 24px; }
+    .step-line.done { background: var(--green-light); }
+
+    .price-prefix {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-600);
+      background: var(--gray-100);
+      border-right: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+      pointer-events: none;
+    }
+    .price-wrap { position: relative; }
+    .price-wrap .form-input { padding-left: 52px; }
+
+    .tips-box {
+      background: linear-gradient(135deg, var(--green-pale), rgba(220,252,231,0.3));
+      border: 1px solid rgba(22,163,74,0.15);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .tips-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tips-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tips-box ul li {
+      font-size: 13px;
+      color: var(--gray-600);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .tips-box ul li::before { content: '✓'; color: var(--green-light); font-weight: 700; flex-shrink: 0; }
+
+    .ad-preview-sidebar {
+      background: white;
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+    .preview-header {
+      background: var(--gray-50);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .preview-card { padding: 16px; }
+    .preview-img-box {
+      aspect-ratio: 4/3;
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-300);
+      font-size: 40px;
+    }
+    .preview-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-title { font-weight: 700; color: var(--gray-800); font-size: 15px; margin-bottom: 4px; min-height: 22px; }
+    .preview-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--green-deep); margin-bottom: 8px; }
+    .preview-meta { font-size: 12px; color: var(--gray-400); display: flex; align-items: center; gap: 4px; }
+
+    .two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .two-col-layout { grid-template-columns: 1fr; }
+      .ad-preview-sidebar { display: none; }
+    }
+
+    .contact-info-box {
+      background: var(--orange-pale);
+      border: 1px solid rgba(249,115,22,0.15);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--gray-700);
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body data-page="post-ad">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <span class="logo-text">Ahia</span>
+    </a>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+      <h1 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--gray-800);">Post an Ad</h1>
+    </div>
+    <div class="header-actions" id="header-auth-actions">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</header>
+
+<div class="post-ad-page">
+  <div class="post-ad-container">
+
+    <!-- Steps -->
+    <div class="step-indicator reveal">
+      <div class="step active">
+        <div class="step-num">1</div>
+        <span>Ad Details</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <span>Photos</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <span>Confirm</span>
+      </div>
+    </div>
+
+    <div class="two-col-layout">
+
+      <!-- Main Form Card -->
+      <div class="post-ad-card animate-fade-up">
+        <div class="post-ad-header">
+          <h1>Tell us about what you're selling</h1>
+          <p>Fill in the details below — it takes less than 60 seconds.</p>
+        </div>
+
+        <div class="post-ad-body">
+
+          <!-- Region notice -->
+          <div class="region-notice">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Currently available only in Eastern Nigeria (Abia, Anambra, Ebonyi, Enugu, Imo)
+          </div>
+
+          <form id="post-ad-form" novalidate>
+
+            <!-- Basic Info -->
+            <div class="ad-section-title">📝 Basic Information</div>
+
+            <div class="form-group">
+              <label class="form-label" for="ad-title">Ad Title <span style="color:#ef4444">*</span></label>
+              <input
+                type="text"
+                id="ad-title"
+                class="form-input"
+                placeholder="e.g. Toyota Camry 2019 – Tokunbo, Very Clean"
+                maxlength="100"
+                oninput="updatePreview()"
+              >
+              <div class="char-count" id="title-count">0 / 100</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ad-category">Category <span style="color:#ef4444">*</span></label>
+                <select id="ad-category" class="form-input" onchange="updatePreview()">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ad-location">Location <span style="color:#ef4444">*</span></label>
+                <select id="ad-location" class="form-input" onchange="updatePreview()">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ad-price">Price (₦)</label>
+              <div class="price-wrap">
+                <span class="price-prefix">₦</span>
+                <input
+                  type="number"
+                  id="ad-price"
+                  class="form-input"
+                  placeholder="Leave blank if negotiable"
+                  min="0"
+                  oninput="updatePreview()"
+                >
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="ad-section-title" style="margin-top:28px;">📋 Description</div>
+
+            <div class="tips-box">
+              <h4>💡 Tips for a great ad</h4>
+              <ul>
+                <li>Include brand, model, year or size</li>
+                <li>Describe the condition clearly (new / used / tokunbo)</li>
+                <li>Mention any extras or accessories included</li>
+                <li>Add your location and best time to call</li>
+              </ul>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ad-description">Description <span style="color:#ef4444">*</span></label>
+              <textarea
+                id="ad-description"
+                class="form-input"
+                rows="6"
+                placeholder="Describe what you're selling in detail. Include condition, features, reason for selling, etc."
+                maxlength="1000"
+                style="resize:vertical;min-height:120px;"
+              ></textarea>
+              <div class="char-count" id="desc-count">0 / 1000</div>
+            </div>
+
+            <!-- Photos -->
+            <div class="ad-section-title" style="margin-top:28px;">📷 Photos</div>
+
+            <div class="img-upload-area" id="upload-area" role="button" tabindex="0" aria-label="Upload images">
+              <input type="file" id="img-input" accept="image/*" multiple>
+              <div class="upload-icon">🖼️</div>
+              <div class="upload-text">Click to upload or drag &amp; drop photos</div>
+              <div class="upload-sub">Up to 4 photos • JPG, PNG, WEBP • Max 5MB each</div>
+            </div>
+            <div class="img-preview-grid" id="preview-grid"></div>
+
+            <!-- Contact Info Note -->
+            <div class="contact-info-box">
+              <span style="font-size:20px;">📞</span>
+              <span>Your registered phone number will be shown to interested buyers as your contact. <a href="auth.html" style="color:var(--green-deep);font-weight:600;">Verify your number</a></span>
+            </div>
+
+            <!-- Submit -->
+            <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+              <button type="submit" class="form-btn" style="flex:1;min-width:200px;padding:16px;" data-label="🚀 Post Ad for Free">
+                🚀 Post Ad for Free
+              </button>
+              <a href="index.html" style="padding:16px 24px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:14px;color:var(--gray-500);font-weight:500;text-align:center;transition:var(--transition);" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background=''">Cancel</a>
+            </div>
+
+            <p style="font-size:12px;color:var(--gray-400);margin-top:14px;text-align:center;">
+              By posting, you agree to our <a href="#" style="color:var(--green-deep);">Terms of Service</a> and <a href="#" style="color:var(--green-deep);">Community Rules</a>.
+            </p>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Preview Sidebar -->
+      <div class="ad-preview-sidebar animate-fade-up delay-2">
+        <div class="preview-header">👁️ Live Preview</div>
+        <div class="preview-card">
+          <div class="preview-img-box" id="preview-img-box">
+            <span>📷</span>
+          </div>
+          <div class="preview-title" id="preview-title">Your ad title will appear here</div>
+          <div class="preview-price" id="preview-price">₦ —</div>
+          <div class="preview-meta">
+            <span>📍</span>
+            <span id="preview-location">Select location</span>
+          </div>
+          <div style="height:1px;background:var(--gray-100);margin:12px 0;"></div>
+          <div style="font-size:12px;color:var(--gray-400);">Category: <span id="preview-cat" style="color:var(--gray-600);font-weight:500;">—</span></div>
+        </div>
+      </div>
+
+    </div><!-- /two-col-layout -->
+  </div>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav" aria-label="Mobile Navigation">
+  <div class="mobile-nav-inner">
+    <a href="index.html" class="mobile-nav-item" style="text-decoration:none;color:var(--gray-400);">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <div class="mobile-nav-item">
+      <span class="nav-icon">❤️</span>
+      <span>Saved</span>
+    </div>
+    <div class="mobile-nav-item sell-btn" style="pointer-events:none;">
+      <div class="mobile-nav-sell">+</div>
+      <span style="color:var(--orange);font-weight:700;">Sell</span>
+    </div>
+    <div class="mobile-nav-item">
+      <span class="nav-icon">💬</span>
+      <span>Messages</span>
+    </div>
+    <a href="auth.html" class="mobile-nav-item" style="text-decoration:none;color:var(--gray-400);">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </a>
+  </div>
+</nav>
+
+<script src="script.js"></script>
+<script>
+  // Live preview updater
+  function updatePreview() {
+    const title = document.getElementById('ad-title')?.value || '';
+    const price = document.getElementById('ad-price')?.value || '';
+    const loc = document.getElementById('ad-location');
+    const cat = document.getElementById('ad-category');
+
+    const pTitle = document.getElementById('preview-title');
+    const pPrice = document.getElementById('preview-price');
+    const pLoc = document.getElementById('preview-location');
+    const pCat = document.getElementById('preview-cat');
+
+    if (pTitle) pTitle.textContent = title || 'Your ad title will appear here';
+    if (pPrice) pPrice.textContent = price ? '₦' + Number(price).toLocaleString('en-NG') : '₦ Negotiable';
+    if (pLoc) pLoc.textContent = loc?.value || 'Select location';
+    if (pCat) pCat.textContent = cat?.options[cat?.selectedIndex]?.text || '—';
+
+    // Title count
+    const tc = document.getElementById('title-count');
+    if (tc) tc.textContent = title.length + ' / 100';
+
+    // Update preview image if any uploaded
+    if (window.uploadedImages && window.uploadedImages.length > 0) {
+      const box = document.getElementById('preview-img-box');
+      if (box) box.innerHTML = `<img src="${window.uploadedImages[0]}" alt="Preview">`;
+    }
+  }
+
+  // Expose uploadedImages for preview
+  const _origHandleFiles = window.handleFiles;
+  document.addEventListener('DOMContentLoaded', () => {
+    const origRender = window.renderPreviews;
+    if (origRender) {
+      window.renderPreviews = function() {
+        origRender();
+        updatePreview();
+      };
+    }
+  });
+</script>
+</body>
+</html>
